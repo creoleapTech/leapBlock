@@ -1,0 +1,104 @@
+{
+  "name": "leapblocks",
+  "version": "1.0.0",
+  "description": "Coding Education Platform",
+  "main": "electron/main.js",
+  "scripts": {
+    "setup": "node setup.js",
+    "dev": "vite",
+    "build": "vite build",
+    "watch": "vite build --watch",
+    "electron:dev": "electron .",
+    "electron:build": "electron-builder",
+    "start": "concurrently \"npm run dev\" \"wait-on http://localhost:5173 && npm run electron:dev\"",
+    "start:watch": "concurrently \"npm run dev\" \"npm run watch\" \"wait-on http://localhost:5173 && npm run electron:dev\"",
+    "backend": "node backend/server.js",
+    "dev:all": "concurrently \"npm run backend\" \"npm run dev\"",
+    "build:exe": "npm run build && electron-builder --win --publish never"
+  },
+  "keywords": [
+    "electron",
+    "react",
+    "coding",
+    "education"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "bcrypt": "^5.1.1",
+    "blockly": "^12.3.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "framer-motion": "^12.23.24",
+    "jsonwebtoken": "^9.0.2",
+    "lucide-react": "^0.294.0",
+    "pg": "^8.11.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.20.0",
+    "socket.io": "^4.6.0",
+    "socket.io-client": "^4.6.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.16",
+    "concurrently": "^8.2.2",
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.3.6",
+    "vite": "^5.0.8",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.leapblocks.app",
+    "productName": "LeapBlocks",
+    "directories": {
+      "output": "dist",
+      "buildResources": "public"
+    },
+    "files": [
+      "dist/**/*",
+      "backend/**/*",
+      "electron/**/*",
+      "public/**/*",
+      "data/**/*",
+      "node_modules/**/*",
+      "!node_modules/sqlite3",
+      "!node_modules/bcrypt",
+      "!node_modules/postgres",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "certificateFile": null,
+      "certificatePassword": null,
+      "signingHashAlgorithms": [
+        "sha256"
+      ],
+      "sign": null
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "LeapBlocks"
+    }
+  }
+}
